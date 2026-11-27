@@ -16,18 +16,16 @@
 <meta name="twitter:description" content="Get in touch for backend engineering, AI implementation, or collaboration opportunities.">
 <meta name="twitter:image" content="https://velikhanov.com/assets/img/me.jpg">
 <link rel="shortcut icon" href="assets/img/favicon.png" type="image/png">
-<script>
-  // Apply the saved theme before first paint to avoid a light/dark flash.
-  try { document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark'); }
-  catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
-</script>
+<script src="assets/js/theme-init.js?v=1795796303"></script>
 <link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/global.css?v=1795795391">
-<script src="assets/js/scripts.js?v=1795794432" defer></script>
-<script src="assets/js/lightning.js?v=1795786904" defer></script>
+<link rel="stylesheet" href="assets/css/global.css?v=1795797047">
+<script src="assets/js/site.js?v=1795796303" defer></script>
+<script src="assets/js/glow.js?v=1795796138" defer></script>
+<script src="assets/js/lightning.js?v=1795796320" defer></script>
+<script src="assets/js/contact.js?v=1795796175" defer></script>
     <meta name="format-detection" content="telephone=no">
     <title>Contact | Velikhanov Teymur</title>
-        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit" async defer></script>
+            <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit" defer></script>
       </head>
   <body>
     <header class="main-header">
@@ -38,19 +36,19 @@
 			</a>
 		</div>
 
-		<button class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+		<button type="button" class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
 			<span></span>
 			<span></span>
 		</button>
 
 		<div class="nav-links" id="nav-links">
-			<a href="/about">About</a>
-			<a href="/skills">Skills</a>
-			<a href="/works">Works</a>
-			<a href="/contact">Contact</a>
-
+						<a href="/about">About</a>
+						<a href="/skills">Skills</a>
+						<a href="/works">Works</a>
+						<a href="/contact" class="active" aria-current="page">Contact</a>
+			
 			<div class="theme-controls">
-				<button id="theme-toggle" class="control-btn" aria-label="Toggle Dark Mode">
+				<button type="button" id="theme-toggle" class="control-btn" aria-label="Toggle Dark Mode">
 					<svg class="icon i-moon theme-icon-dark" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#moon"></use></svg>					<svg class="icon i-sun theme-icon-light" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#sun"></use></svg>				</button>
 			</div>
 		</div>
@@ -58,17 +56,18 @@
 </header>
 
 <canvas id="canvas" aria-hidden="true"></canvas>
+<div class="interactive-bg" aria-hidden="true"></div>
 
     <main class="container contact-page mt-4">
-      <h1 class="hero-title fade-in" style="--i: 0">
+      <h1 class="hero-title fade-in">
         <span>LET'S</span> <span class="text-accent">TALK</span>
       </h1>
       
-      <p class="lead text-secondary mt-1 fade-in" style="--i: 1">
+      <p class="lead text-secondary mt-1 fade-in delay-1">
         Feel free to reach out for collaborations or just a friendly hello.
       </p>
 
-      <div class="contact-grid fade-in" style="--i: 2">
+      <div class="contact-grid fade-in delay-2">
         <div class="contact-info">
           <div class="contact-method">
             <span class="contact-label">Contact details:</span>
@@ -100,20 +99,16 @@
           </div>
           <div class="form-group">
             <label for="contact-message" class="visually-hidden">Message</label>
-            <textarea id="contact-message" name="message" class="form-control" placeholder="Message" rows="3" required></textarea>
+            <textarea id="contact-message" name="message" class="form-control" placeholder="Message" rows="1" maxlength="5000" required></textarea>
           </div>
           
           <div class="form-group visually-hidden" aria-hidden="true">
             <input type="text" name="website" id="website_hp" tabindex="-1" autocomplete="off">
           </div>
 
-          <input type="hidden" id="started_at">
-
                     <div id="turnstile-widget" data-sitekey="0x4AAAAAAEr6-rXOIs_2VXPY"></div>
                     
-          <button type="submit" class="btn btn-primary submit-btn">
-            <span class="btn-send-text">Send Message</span>
-          </button>
+          <button type="submit" class="btn btn-primary submit-btn">Send Message</button>
         </form>
       </div>
     </main>
@@ -128,6 +123,5 @@
   </div>
 </footer>
 
-    <script src="assets/js/form.js?v=1795794730" defer></script>
   </body>
 </html>

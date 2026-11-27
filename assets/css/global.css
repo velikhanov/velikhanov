@@ -65,12 +65,16 @@ ol, ul { list-style: none; }
 /* Balanced padding-top for secondary pages */
 main { padding-top: 100px; flex: 1; display: flex; flex-direction: column; width: 100%; }
 
-/* Staggered entrance: set style="--i: N" on each .fade-in, in reading order */
+/* Staggered entrance: add .delay-1 ... .delay-5 to later .fade-in elements */
 .fade-in {
   opacity: 0;
-  animation: fadeInLocal 0.8s ease-out forwards;
-  animation-delay: calc(0.1s + var(--i, 0) * 0.1s);
+  animation: fadeInLocal 0.8s ease-out 0.1s forwards;
 }
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.3s; }
+.delay-3 { animation-delay: 0.4s; }
+.delay-4 { animation-delay: 0.5s; }
+.delay-5 { animation-delay: 0.6s; }
 
 @keyframes fadeInLocal {
   from { opacity: 0; transform: translateY(5px); }
@@ -290,9 +294,10 @@ main { padding-top: 100px; flex: 1; display: flex; flex-direction: column; width
 }
 
 /* --- Interactive Background --- */
-/* A 1200px glow centred on the cursor; assets/js/scripts.js moves it with transform
-   (compositor only), instead of repainting a full-screen gradient. */
+/* A 1200px glow centred on the cursor (element in includes/header.php),
+   moved by assets/js/glow.js with a transform. Only for a real mouse. */
 .interactive-bg {
+  display: none;
   position: fixed;
   top: -600px; left: -600px;
   width: 1200px; height: 1200px;
@@ -304,6 +309,10 @@ main { padding-top: 100px; flex: 1; display: flex; flex-direction: column; width
 
 [data-theme="light"] .interactive-bg {
   background: radial-gradient(circle closest-side, rgba(var(--accent-rgb), 0.15), transparent 80%);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .interactive-bg { display: block; }
 }
 
 /* --- About Page --- */
@@ -355,11 +364,16 @@ main { padding-top: 100px; flex: 1; display: flex; flex-direction: column; width
 .timeline-sub { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--secondary-text); margin: 1.25rem 0 0.5rem; }
 .timeline .tag-list { gap: 0.5rem; }
 .timeline .tag-list li { padding: 0.3rem 0.8rem; font-size: 0.7rem; }
-/* "+N more" chip added by assets/js/scripts.js to lists with data-limit */
-.tag-list .tag-more { position: relative; color: var(--accent-color); }
-.tag-more button { all: unset; cursor: pointer; }
-.tag-more button::after { content: ''; position: absolute; inset: 0; border-radius: inherit; } /* whole chip is clickable */
-.tag-more button:focus-visible::after { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+/* Long chip lists without JS: the extra chips are hidden until the "+N more"
+   chip (a <label> for the visually hidden .tag-toggle checkbox right before
+   the list) is clicked; then they continue inline and the chip disappears.
+   The checkbox stays keyboard-focusable (Tab, then Space). */
+.tag-toggle:not(:checked) + .tag-list .tag-extra,
+.tag-toggle:checked + .tag-list .tag-more { display: none; }
+.tag-list li.tag-more { padding: 0; color: var(--accent-color); } /* padding moves to the label, so the whole chip is clickable */
+.tag-list .tag-more:hover { color: var(--accent-color); }
+.tag-more label { display: block; padding: 0.3rem 0.8rem; cursor: pointer; }
+.tag-toggle:focus-visible + .tag-list .tag-more { outline: 2px solid var(--accent-color); outline-offset: 2px; }
 
 @media (max-width: 900px) {
   .about-timelines { grid-template-columns: 1fr; gap: 3rem; }
@@ -425,6 +439,7 @@ main { padding-top: 100px; flex: 1; display: flex; flex-direction: column; width
 
 /* --- Contact Page --- */
 .contact-page { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-bottom: 2rem; }
+.contact-page .lead { text-align: center; } /* under the centred title */
 .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 5rem; margin-top: 2rem; align-items: flex-start; }
 .contact-info { display: flex; flex-direction: column; gap: 2.5rem; }
 .contact-method { display: flex; flex-direction: column; gap: 1rem; }
@@ -448,7 +463,8 @@ main { padding-top: 100px; flex: 1; display: flex; flex-direction: column; width
   display: block;
 }
 .form-control:focus { outline: none; border-bottom-color: var(--accent-color); }
-textarea.form-control { resize: vertical; min-height: 3.2em; }
+/* Starts one line tall like the inputs; assets/js/contact.js grows it as you type */
+textarea.form-control { resize: none; overflow: hidden; }
 
 /* Browser autofill: keep our colours (Chrome's yellow background can't be
    overridden directly, so its transition is delayed indefinitely) */

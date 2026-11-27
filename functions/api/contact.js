@@ -6,15 +6,23 @@ export async function onRequestPost({ request, env }) {
     return new Response('Bad request', { status: 400 });
   }
 
-  const { name, email, subject, message, website, startedAt, token } = body;
+  // Same rules as assets/js/contact.js; anything that isn't a string counts as empty.
+  const text = (value) => (typeof value === 'string' ? value.trim() : '');
+  const name = text(body.name);
+  const email = text(body.email);
+  const subject = text(body.subject);
+  const message = text(body.message);
+  const { website, startedAt, token } = body;
 
   if (website) return new Response('OK'); // honeypot tripped
   if (Date.now() - Number(startedAt) < 2000) return new Response('OK'); // too fast
 
-  if (!name || !email || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return new Response('Invalid input', { status: 400 });
-  }
-  if (subject && subject.length > 100) {
+  const valid =
+    name.length >= 1 && name.length <= 100 &&
+    email.length >= 5 && email.length <= 80 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) &&
+    subject.length <= 100 &&
+    message.length >= 2 && message.length <= 5000;
+  if (!valid) {
     return new Response('Invalid input', { status: 400 });
   }
 
@@ -25,7 +33,7 @@ export async function onRequestPost({ request, env }) {
       headers: { 'content-type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams({
         secret: env.TURNSTILE_SECRET,
-        response: token || '',
+        response: typeof token === 'string' ? token : '',
         remoteip: request.headers.get('CF-Connecting-IP'),
       }),
     });

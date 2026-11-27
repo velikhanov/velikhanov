@@ -16,15 +16,13 @@
 <meta name="twitter:description" content="AI &amp; Backend Developer and PhD researcher specializing in Python, Golang, NLP, and Deep Learning.">
 <meta name="twitter:image" content="https://velikhanov.com/assets/img/me.jpg">
 <link rel="shortcut icon" href="assets/img/favicon.png" type="image/png">
-<script>
-  // Apply the saved theme before first paint to avoid a light/dark flash.
-  try { document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark'); }
-  catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
-</script>
+<script src="assets/js/theme-init.js?v=1795796303"></script>
 <link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/global.css?v=1795795391">
-<script src="assets/js/scripts.js?v=1795794432" defer></script>
-<script src="assets/js/lightning.js?v=1795786904" defer></script>
+<link rel="stylesheet" href="assets/css/global.css?v=1795797047">
+<script src="assets/js/site.js?v=1795796303" defer></script>
+<script src="assets/js/glow.js?v=1795796138" defer></script>
+<script src="assets/js/lightning.js?v=1795796320" defer></script>
+<script src="assets/js/about.js?v=1795796156" defer></script>
         <meta name="format-detection" content="telephone=no">
         <title>About | Velikhanov Teymur</title>
     </head>
@@ -37,19 +35,19 @@
 			</a>
 		</div>
 
-		<button class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+		<button type="button" class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
 			<span></span>
 			<span></span>
 		</button>
 
 		<div class="nav-links" id="nav-links">
-			<a href="/about">About</a>
-			<a href="/skills">Skills</a>
-			<a href="/works">Works</a>
-			<a href="/contact">Contact</a>
-
+						<a href="/about" class="active" aria-current="page">About</a>
+						<a href="/skills">Skills</a>
+						<a href="/works">Works</a>
+						<a href="/contact">Contact</a>
+			
 			<div class="theme-controls">
-				<button id="theme-toggle" class="control-btn" aria-label="Toggle Dark Mode">
+				<button type="button" id="theme-toggle" class="control-btn" aria-label="Toggle Dark Mode">
 					<svg class="icon i-moon theme-icon-dark" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#moon"></use></svg>					<svg class="icon i-sun theme-icon-light" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#sun"></use></svg>				</button>
 			</div>
 		</div>
@@ -57,19 +55,20 @@
 </header>
 
 <canvas id="canvas" aria-hidden="true"></canvas>
+<div class="interactive-bg" aria-hidden="true"></div>
 
         <main class="container mt-4">
-            <h1 class="hero-title fade-in" style="--i: 0">About me</h1>
+            <h1 class="hero-title fade-in">About me</h1>
 
-            <section class="about-intro fade-in" style="--i: 1">
+            <section class="about-intro fade-in delay-1">
                 <div class="about-profile">
                     <img class="about-avatar" src="assets/img/me.jpg" alt="Velikhanov Teymur" width="300" height="515">
-                    <a href="files/Teymur_Velikhanov_CV.pdf" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Open CV</a>
+                    <a href="files/Teymur_Velikhanov_CV.pdf" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Open CV</a>
                 </div>
 
                 <div>
                     <p class="lead" id="about-main-text">
-                        I am a <span id="my-age" class="stat-num" data-since="1999-02-15">27</span>-year-old AI &amp; Backend Developer. My commercial experience is <span id="my-exp" class="stat-num text-accent" data-since="2021-05-01">5+</span> years. I specialize in building robust backend systems with Python and Golang, while focusing on AI implementation, NLP, and Deep Learning to create intelligent, high-performance applications. I am proficient in modern AI frameworks and database management with SQL and NoSQL solutions.
+                        I am a <span id="my-age" class="stat-num" data-since="1999-02-15">27</span>-year-old AI &amp; Backend Developer with <span id="my-exp" class="stat-num text-accent" data-since="2021-05-01">5+</span> years of commercial experience. I specialize in building robust backend systems with Python and Golang, while focusing on AI implementation, NLP, and Deep Learning to create intelligent, high-performance applications. I am proficient in modern AI frameworks and database management with SQL and NoSQL solutions.
                     </p>
 
                     <div class="about-meta">
@@ -92,7 +91,7 @@
                 </div>
             </section>
 
-            <div class="about-timelines fade-in" style="--i: 2">
+            <div class="about-timelines fade-in delay-2">
                 <section aria-labelledby="experience-title">
                     <h2 class="section-label" id="experience-title">Experience</h2>
                     <ol class="timeline">
@@ -112,6 +111,7 @@
                                 <li>Redis</li>
                             </ul>
                             <p class="timeline-sub">E-commerce platforms</p>
+                            <input type="checkbox" id="platforms-migrationpro-io" class="tag-toggle visually-hidden">
                             <ul class="tag-list">
                                 <li>WooCommerce</li>
                                 <li>Squarespace</li>
@@ -121,7 +121,25 @@
                                 <li>BigCommerce</li>
                                 <li>Wix</li>
                                 <li>Etsy</li>
-                                <li>30+ more</li>
+                                <li class="tag-extra">Amazon</li>
+                                <li class="tag-extra">eBay</li>
+                                <li class="tag-extra">Walmart</li>
+                                <li class="tag-extra">Ecwid</li>
+                                <li class="tag-extra">GoDaddy</li>
+                                <li class="tag-extra">Big Cartel</li>
+                                <li class="tag-extra">CS-Cart</li>
+                                <li class="tag-extra">OpenCart</li>
+                                <li class="tag-extra">Shopware</li>
+                                <li class="tag-extra">Shopline</li>
+                                <li class="tag-extra">ShopWired</li>
+                                <li class="tag-extra">Square</li>
+                                <li class="tag-extra">Shift4Shop</li>
+                                <li class="tag-extra">Lightspeed</li>
+                                <li class="tag-extra">Odoo</li>
+                                <li class="tag-extra">Nuvemshop</li>
+                                <li class="tag-extra">Tiendanube</li>
+                                <li class="tag-extra">Yampi</li>
+                                <li class="tag-more"><label for="platforms-migrationpro-io">+18 more</label></li>
                             </ul>
                         </li>
                         <li class="timeline-item">
@@ -135,7 +153,8 @@
                                 <li>MySQL</li>
                             </ul>
                             <p class="timeline-sub">E-commerce platforms</p>
-                            <ul class="tag-list" data-limit="8">
+                            <input type="checkbox" id="platforms-migration-pro" class="tag-toggle visually-hidden">
+                            <ul class="tag-list">
                                 <li>WooCommerce</li>
                                 <li>Magento</li>
                                 <li>Shopify</li>
@@ -144,18 +163,19 @@
                                 <li>VirtueMart</li>
                                 <li>osCommerce</li>
                                 <li>Zen Cart</li>
-                                <li>CS-Cart</li>
-                                <li>X-Cart</li>
-                                <li>Drupal Commerce</li>
-                                <li>HikaShop</li>
-                                <li>AbanteCart</li>
-                                <li>Jumpseller</li>
-                                <li>CubeCart</li>
-                                <li>Ubercart</li>
-                                <li>PinnacleCart</li>
-                                <li>Loaded Commerce</li>
-                                <li>MijoShop</li>
-                                <li>AceShop</li>
+                                <li class="tag-extra">CS-Cart</li>
+                                <li class="tag-extra">X-Cart</li>
+                                <li class="tag-extra">Drupal Commerce</li>
+                                <li class="tag-extra">HikaShop</li>
+                                <li class="tag-extra">AbanteCart</li>
+                                <li class="tag-extra">Jumpseller</li>
+                                <li class="tag-extra">CubeCart</li>
+                                <li class="tag-extra">Ubercart</li>
+                                <li class="tag-extra">PinnacleCart</li>
+                                <li class="tag-extra">Loaded Commerce</li>
+                                <li class="tag-extra">MijoShop</li>
+                                <li class="tag-extra">AceShop</li>
+                                <li class="tag-more"><label for="platforms-migration-pro">+12 more</label></li>
                             </ul>
                         </li>
                     </ol>

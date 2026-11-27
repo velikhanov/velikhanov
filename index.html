@@ -16,15 +16,13 @@
 <meta name="twitter:description" content="AI &amp; Backend Developer specializing in Python, Go, NLP, and high-performance distributed systems.">
 <meta name="twitter:image" content="https://velikhanov.com/assets/img/me.jpg">
 <link rel="shortcut icon" href="assets/img/favicon.png" type="image/png">
-<script>
-  // Apply the saved theme before first paint to avoid a light/dark flash.
-  try { document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark'); }
-  catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
-</script>
+<script src="assets/js/theme-init.js?v=1795796303"></script>
 <link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/global.css?v=1795795391">
-<script src="assets/js/scripts.js?v=1795794432" defer></script>
-<script src="assets/js/lightning.js?v=1795786904" defer></script>
+<link rel="stylesheet" href="assets/css/global.css?v=1795797047">
+<script src="assets/js/site.js?v=1795796303" defer></script>
+<script src="assets/js/glow.js?v=1795796138" defer></script>
+<script src="assets/js/lightning.js?v=1795796320" defer></script>
+<script src="assets/js/home.js?v=1795796156" defer></script>
     <title>Velikhanov Teymur | AI & Backend Developer</title>
   </head>
   <body>
@@ -36,19 +34,19 @@
 			</a>
 		</div>
 
-		<button class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+		<button type="button" class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
 			<span></span>
 			<span></span>
 		</button>
 
 		<div class="nav-links" id="nav-links">
-			<a href="/about">About</a>
-			<a href="/skills">Skills</a>
-			<a href="/works">Works</a>
-			<a href="/contact">Contact</a>
-
+						<a href="/about">About</a>
+						<a href="/skills">Skills</a>
+						<a href="/works">Works</a>
+						<a href="/contact">Contact</a>
+			
 			<div class="theme-controls">
-				<button id="theme-toggle" class="control-btn" aria-label="Toggle Dark Mode">
+				<button type="button" id="theme-toggle" class="control-btn" aria-label="Toggle Dark Mode">
 					<svg class="icon i-moon theme-icon-dark" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#moon"></use></svg>					<svg class="icon i-sun theme-icon-light" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#sun"></use></svg>				</button>
 			</div>
 		</div>
@@ -56,14 +54,15 @@
 </header>
 
 <canvas id="canvas" aria-hidden="true"></canvas>
+<div class="interactive-bg" aria-hidden="true"></div>
 
     <main class="container home-page">
       <section class="hero">
-        <h1 id="typewriter-name" class="hero-title hero-name fade-in" style="--i: 0">Velikhanov<br><span class="text-accent">Teymur</span></h1>
+        <h1 id="typewriter-name" class="hero-title hero-name fade-in">Velikhanov<br><span class="text-accent">Teymur</span></h1>
 
-        <p class="hero-subtitle text-secondary fade-in" style="--i: 1">Backend engineer specializing in AI implementation, NLP, and high-performance systems with Python and Golang.</p>
+        <p class="hero-subtitle text-secondary fade-in delay-1">Backend engineer specializing in AI implementation, NLP, and high-performance systems with Python and Golang.</p>
 
-        <div class="hero-actions fade-in" style="--i: 2">
+        <div class="hero-actions fade-in delay-2">
           <a href="/works" class="btn btn-primary">View Works</a>
           <a href="/contact" class="btn btn-outline">Get in Touch</a>
         </div>
