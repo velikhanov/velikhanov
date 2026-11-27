@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <script src="/assets/js/theme-init.js?v=1795796303"></script>
 <link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/global.css?v=1795802139">
+<link rel="stylesheet" href="/assets/css/global.css?v=1795805569">
 <script src="/assets/js/site.js?v=1795796303" defer></script>
 <script src="/assets/js/glow.js?v=1795796138" defer></script>
 <script src="/assets/js/lightning.js?v=1795797679" defer></script>
@@ -51,7 +51,7 @@
 			
 			<div class="theme-controls">
 				<button type="button" id="theme-toggle" class="control-btn" aria-label="Toggle Dark Mode">
-					<svg class="icon i-moon theme-icon-dark" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795798761#moon"></use></svg>					<svg class="icon i-sun theme-icon-light" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795798761#sun"></use></svg>				</button>
+					<svg class="icon i-moon theme-icon-dark" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795803797#moon"></use></svg>					<svg class="icon i-sun theme-icon-light" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795803797#sun"></use></svg>				</button>
 			</div>
 		</div>
 	</nav>
@@ -64,20 +64,63 @@
       <section class="hero">
         <h1 id="typewriter-name" class="hero-title hero-name fade-in">Velikhanov<br><span class="text-accent">Teymur</span></h1>
 
-        <p class="hero-subtitle text-secondary fade-in delay-1">Backend engineer specializing in AI implementation, NLP, and high-performance systems with Python and Golang.</p>
+        <p class="hero-subtitle text-secondary fade-in delay-1">Backend developer working with Python, APIs and LLMs.</p>
 
         <div class="hero-actions fade-in delay-2">
           <a href="/works" class="btn btn-primary">View Works</a>
           <a href="/contact" class="btn btn-outline">Get in Touch</a>
         </div>
       </section>
+
+      <section class="featured fade-in delay-3" aria-labelledby="featured-title">
+        <h2 class="section-label" id="featured-title">Featured work</h2>
+        <div class="works-grid">
+                    <div class="work-card">
+  <span class="project-index">01</span>
+  <span class="project-label">SaaS · Founder</span>
+  <h3 class="project-title">TextToTest</h3>
+  <div class="project-status">Live</div>
+  <p class="project-description">Side project I founded and lead (since 2026). A SaaS learning platform that turns raw study materials into interactive quizzes for Web and Telegram: an LLM pipeline (Gemini, GPT) extracts text into strict data schemas, served by a Django API built for high-concurrency requests.</p>
+  <div class="project-actions">
+    <a href="https://texttotest.com" target="_blank" rel="noopener noreferrer" class="project-link">Visit Website</a>
+  </div>
+  <div class="work-tech">
+        <svg class="icon i-python" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795803797#python"></use></svg>        <svg class="icon i-django" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795803797#django"></use></svg>        <svg class="icon i-telegram" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795803797#telegram"></use></svg>        <svg class="icon i-brain" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795803797#brain"></use></svg>        <svg class="icon i-postgresql" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795803797#postgresql"></use></svg>        <svg class="icon i-docker" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795803797#docker"></use></svg>      </div>
+</div>
+                    <div class="work-card">
+  <span class="project-index">02</span>
+  <span class="project-label">Free handbook</span>
+  <h3 class="project-title">CS Fundamentals</h3>
+  <div class="project-status">Live</div>
+  <p class="project-description">Free interactive handbook on core computer science: data structures, algorithms, OOP, databases, design patterns, software engineering, OS, networks and cryptography, with 18+ live experiments. In English and Turkish.</p>
+  <div class="project-actions">
+    <a href="https://cs.velikhanov.com" target="_blank" rel="noopener noreferrer" class="project-link">Open Handbook</a>
+  </div>
+  <div class="work-tech">
+        <svg class="icon i-js" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795803797#js"></use></svg>        <svg class="icon i-html5" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795803797#html5"></use></svg>        <svg class="icon i-css3" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795803797#css3"></use></svg>      </div>
+</div>
+                    <div class="work-card">
+  <span class="project-index">03</span>
+  <span class="project-label">Telegram bot · LLM</span>
+  <h3 class="project-title">Med Quiz AI</h3>
+  <div class="project-status">Live</div>
+  <p class="project-description">LLM-powered engine that parses medical texts into interactive Telegram polls for student self-assessment.</p>
+  <div class="project-actions">
+    <a href="https://github.com/velikhanov/med_quiz" target="_blank" rel="noopener noreferrer" class="project-link">Source Code</a>
+  </div>
+  <div class="work-tech">
+        <svg class="icon i-python" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795803797#python"></use></svg>        <svg class="icon i-telegram" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795803797#telegram"></use></svg>        <svg class="icon i-brain" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795803797#brain"></use></svg>      </div>
+</div>
+                  </div>
+        <a href="/works" class="project-link">All works</a>
+      </section>
     </main>
 
     <footer>
   <p>&copy; 2026 Teymur Velikhanov</p>
   <div class="footer-socials">
-    <a href="https://github.com/velikhanov" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon i-github" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795798761#github"></use></svg></a>
-    <a href="https://www.linkedin.com/in/velikhanov/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon i-linkedin" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795798761#linkedin"></use></svg></a>
+    <a href="https://github.com/velikhanov" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon i-github" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795803797#github"></use></svg></a>
+    <a href="https://www.linkedin.com/in/velikhanov/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon i-linkedin" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795803797#linkedin"></use></svg></a>
   </div>
 </footer>
 
