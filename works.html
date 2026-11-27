@@ -5,80 +5,97 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Portfolio of projects by Velikhanov Teymur - web platforms and backend systems built with Python and Golang, featuring AI and NLP integrations.">
 <meta name="theme-color" content="#0a0a0a">
-<link rel="canonical" href="https://cs.velikhanov.com/works">
+<link rel="canonical" href="https://velikhanov.com/works">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://cs.velikhanov.com/works">
+<meta property="og:url" content="https://velikhanov.com/works">
 <meta property="og:title" content="Works | Velikhanov Teymur">
 <meta property="og:description" content="A selection of web platforms and backend systems built with Python and Golang, featuring AI and NLP integrations.">
-<meta property="og:image" content="https://cs.velikhanov.com/img/about/me.jpg">
+<meta property="og:image" content="https://velikhanov.com/assets/img/me.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Works | Velikhanov Teymur">
 <meta name="twitter:description" content="A selection of web platforms and backend systems built with Python and Golang, featuring AI and NLP integrations.">
-<meta name="twitter:image" content="https://cs.velikhanov.com/img/about/me.jpg">
-<link rel="shortcut icon" href="img/t.png" type="image/x-icon">
-<link rel="stylesheet" href="css/all.min.css?v=1720283222">
-<link rel="stylesheet" href="css/devicons.min.css?v=1775307131">
-<link rel="stylesheet" href="css/global.css?v=1788852452">
-<script src="js/scripts.js?v=1788646441"></script>
-<script src="js/lightning.js?v=1775322804" defer></script>    <title>Works | Velikhanov Teymur</title>
+<meta name="twitter:image" content="https://velikhanov.com/assets/img/me.jpg">
+<link rel="shortcut icon" href="assets/img/favicon.png" type="image/png">
+<script>
+  // Apply the saved theme before first paint to avoid a light/dark flash.
+  try { document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark'); }
+  catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
+</script>
+<link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/global.css?v=1795795391">
+<script src="assets/js/scripts.js?v=1795794432" defer></script>
+<script src="assets/js/lightning.js?v=1795786904" defer></script>
+    <title>Works | Velikhanov Teymur</title>
   </head>
   <body>
     <header class="main-header">
 	<nav class="nav-container container">
 		<div class="logo">
 			<a href="/">
-				<img class="logo-img" src="/img/t-index.png" alt="Logo">
+				<img class="logo-img" src="/assets/img/logo.png" alt="Logo" width="36" height="36">
 			</a>
 		</div>
-		
-		<button class="mobile-menu-btn" aria-label="Toggle menu">
+
+		<button class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
 			<span></span>
 			<span></span>
 		</button>
 
-		<div class="nav-links">
+		<div class="nav-links" id="nav-links">
 			<a href="/about">About</a>
 			<a href="/skills">Skills</a>
 			<a href="/works">Works</a>
 			<a href="/contact">Contact</a>
-			
+
 			<div class="theme-controls">
 				<button id="theme-toggle" class="control-btn" aria-label="Toggle Dark Mode">
-					<i class="fa-solid fa-moon"></i>
-				</button>
+					<svg class="icon i-moon theme-icon-dark" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#moon"></use></svg>					<svg class="icon i-sun theme-icon-light" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#sun"></use></svg>				</button>
 			</div>
 		</div>
 	</nav>
 </header>
 
-<canvas id="canvas"></canvas>    
+<canvas id="canvas" aria-hidden="true"></canvas>
+    
     <main class="container mt-4">
-      <h1 class="hero-title fade-in">My Works</h1>
+      <h1 class="hero-title fade-in" style="--i: 0">My Works</h1>
       
-      <div class="works-grid fade-in">
+      <div class="works-grid fade-in" style="--i: 1">
         <!-- 01 TextToTest -->
         <div class="work-card">
           <span class="project-index">01</span>
-          <span class="project-label">SaaS::Platform</span>
+          <span class="project-label">SaaS::Founder Project</span>
           <h2 class="project-title">TextToTest</h2>
           <div class="project-status">Live</div>
           <p class="project-description">
-            Django-based SaaS learning platform that turns study materials into interactive quizzes with AI for Web and Telegram.
+            Side project I founded and lead (since 2026). A SaaS learning platform that turns raw study materials into interactive quizzes for Web and Telegram: an LLM pipeline (Gemini, GPT) extracts text into strict data schemas, served by a Django API built for high-concurrency requests.
           </p>
           <div class="project-actions">
             <a href="https://texttotest.com" target="_blank" rel="noopener noreferrer" class="project-link">Visit Website</a>
           </div>
           <div class="work-tech">
-            <i class="devicon-python-plain colored"></i>
-            <i class="devicon-django-plain colored"></i>
-            <i class="fab fa-telegram-plane colored"></i>
-            <i class="fa-solid fa-brain colored"></i>
-          </div>
+            <svg class="icon i-python" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#python"></use></svg>            <svg class="icon i-django" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#django"></use></svg>            <svg class="icon i-telegram" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#telegram"></use></svg>            <svg class="icon i-brain" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#brain"></use></svg>            <svg class="icon i-postgresql" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#postgresql"></use></svg>            <svg class="icon i-docker" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#docker"></use></svg>          </div>
         </div>
 
-        <!-- 02 Med Quiz AI Bot -->
+        <!-- 02 CS Fundamentals -->
         <div class="work-card">
           <span class="project-index">02</span>
+          <span class="project-label">Education::Open Handbook</span>
+          <h2 class="project-title">CS Fundamentals</h2>
+          <div class="project-status">Live</div>
+          <p class="project-description">
+            Free interactive handbook on core computer science: data structures, algorithms, OOP, databases, design patterns, software engineering, OS, networks and cryptography, with 18+ live experiments. In English and Turkish.
+          </p>
+          <div class="project-actions">
+            <a href="https://cs.velikhanov.com" target="_blank" rel="noopener noreferrer" class="project-link">Open Handbook</a>
+          </div>
+          <div class="work-tech">
+            <svg class="icon i-js" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#js"></use></svg>            <svg class="icon i-html5" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#html5"></use></svg>            <svg class="icon i-css3" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#css3"></use></svg>          </div>
+        </div>
+
+        <!-- 03 Med Quiz AI Bot -->
+        <div class="work-card">
+          <span class="project-index">03</span>
           <span class="project-label">AI::LLM Implementation</span>
           <h2 class="project-title">Med Quiz AI</h2>
           <div class="project-status">Live</div>
@@ -89,15 +106,12 @@
             <a href="https://github.com/velikhanov/med_quiz" target="_blank" rel="noopener noreferrer" class="project-link">Source Code</a>
           </div>
           <div class="work-tech">
-            <i class="devicon-python-plain colored"></i>
-            <i class="fab fa-telegram-plane colored"></i>
-            <i class="fa-solid fa-brain colored"></i>
-          </div>
+            <svg class="icon i-python" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#python"></use></svg>            <svg class="icon i-telegram" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#telegram"></use></svg>            <svg class="icon i-brain" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#brain"></use></svg>          </div>
         </div>
 
-        <!-- 03 Grammar Tools -->
+        <!-- 04 Grammar Tools -->
         <div class="work-card">
-          <span class="project-index">03</span>
+          <span class="project-index">04</span>
           <span class="project-label">Logic::Linguistics</span>
           <h2 class="project-title">Grammar Tools</h2>
           <div class="project-status development">In Development</div>
@@ -108,14 +122,12 @@
             <a href="https://github.com/velikhanov/teacher_tools" target="_blank" rel="noopener noreferrer" class="project-link">Source Code</a>
           </div>
           <div class="work-tech">
-            <i class="devicon-python-plain colored"></i>
-            <i class="fa-solid fa-language colored"></i>
-          </div>
+            <svg class="icon i-python" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#python"></use></svg>            <svg class="icon i-language" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#language"></use></svg>          </div>
         </div>
 
-        <!-- 04 E-Commerce Core -->
+        <!-- 05 E-Commerce Core -->
         <div class="work-card">
-          <span class="project-index">04</span>
+          <span class="project-index">05</span>
           <span class="project-label">Core::Business Logic</span>
           <h2 class="project-title">E-Commerce Core</h2>
           <div class="project-status">Live</div>
@@ -126,15 +138,12 @@
             <a href="https://github.com/velikhanov/e-commerce" target="_blank" rel="noopener noreferrer" class="project-link">Source Code</a>
           </div>
           <div class="work-tech">
-            <i class="fab fa-laravel colored"></i>
-            <i class="fab fa-php colored"></i>
-            <i class="fab fa-bootstrap colored"></i>
-          </div>
+            <svg class="icon i-laravel" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#laravel"></use></svg>            <svg class="icon i-php" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#php"></use></svg>            <svg class="icon i-bootstrap" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#bootstrap"></use></svg>          </div>
         </div>
 
-        <!-- 05 Utilities Bot -->
+        <!-- 06 Utilities Bot -->
         <div class="work-card">
-          <span class="project-index">05</span>
+          <span class="project-index">06</span>
           <span class="project-label">Bot::Automation</span>
           <h2 class="project-title">Utilities Bot</h2>
           <div class="project-status">Live</div>
@@ -145,14 +154,12 @@
             <a href="https://github.com/velikhanov/utilities_bot" target="_blank" rel="noopener noreferrer" class="project-link">Source Code</a>
           </div>
           <div class="work-tech">
-            <i class="devicon-python-plain colored"></i>
-            <i class="fab fa-telegram-plane colored"></i>
-          </div>
+            <svg class="icon i-python" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#python"></use></svg>            <svg class="icon i-telegram" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#telegram"></use></svg>          </div>
         </div>
 
-        <!-- 06 Blog Engine -->
+        <!-- 07 Blog Engine -->
         <div class="work-card">
-          <span class="project-index">06</span>
+          <span class="project-index">07</span>
           <span class="project-label">System::Publishing</span>
           <h2 class="project-title">Blog Engine</h2>
           <div class="project-status">Live</div>
@@ -163,14 +170,12 @@
             <a href="https://github.com/velikhanov/blog" target="_blank" rel="noopener noreferrer" class="project-link">Source Code</a>
           </div>
           <div class="work-tech">
-            <i class="fab fa-laravel colored"></i>
-            <i class="fab fa-php colored"></i>
-          </div>
+            <svg class="icon i-laravel" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#laravel"></use></svg>            <svg class="icon i-php" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#php"></use></svg>          </div>
         </div>
 
-        <!-- 07 URL Simplifier -->
+        <!-- 08 URL Simplifier -->
         <div class="work-card">
-          <span class="project-index">07</span>
+          <span class="project-index">08</span>
           <span class="project-label">Service::Microservice</span>
           <h2 class="project-title">URL Simplifier</h2>
           <div class="project-status">Live</div>
@@ -181,14 +186,12 @@
             <a href="https://github.com/velikhanov/url_simplifier" target="_blank" rel="noopener noreferrer" class="project-link">Source Code</a>
           </div>
           <div class="work-tech">
-            <i class="devicon-python-plain colored"></i>
-            <i class="devicon-django-plain colored"></i>
-          </div>
+            <svg class="icon i-python" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#python"></use></svg>            <svg class="icon i-django" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#django"></use></svg>          </div>
         </div>
 
-        <!-- 08 Repair Service -->
+        <!-- 09 Repair Service -->
         <div class="work-card">
-          <span class="project-index">08</span>
+          <span class="project-index">09</span>
           <span class="project-label">Service::Infrastructure</span>
           <h2 class="project-title">Repair Service</h2>
           <div class="project-status">Live</div>
@@ -199,15 +202,12 @@
             <a href="https://github.com/velikhanov/construct_company_website" target="_blank" rel="noopener noreferrer" class="project-link">Source Code</a>
           </div>
           <div class="work-tech">
-            <i class="fab fa-php colored"></i>
-            <i class="fab fa-js-square colored"></i>
-            <i class="fab fa-bootstrap colored"></i>
-          </div>
+            <svg class="icon i-php" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#php"></use></svg>            <svg class="icon i-js" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#js"></use></svg>            <svg class="icon i-bootstrap" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#bootstrap"></use></svg>          </div>
         </div>
 
-        <!-- 09 Nuray House -->
+        <!-- 10 Nuray House -->
         <div class="work-card">
-          <span class="project-index">09</span>
+          <span class="project-index">10</span>
           <span class="project-label">Web::Showcase</span>
           <h2 class="project-title">Nuray House</h2>
           <div class="project-status">Live</div>
@@ -218,21 +218,18 @@
             <a href="https://github.com/velikhanov/NurayHouse" target="_blank" rel="noopener noreferrer" class="project-link">Source Code</a>
           </div>
           <div class="work-tech">
-            <i class="fab fa-php colored"></i>
-            <i class="fab fa-js-square colored"></i>
-            <i class="fab fa-bootstrap colored"></i>
-          </div>
+            <svg class="icon i-php" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#php"></use></svg>            <svg class="icon i-js" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#js"></use></svg>            <svg class="icon i-bootstrap" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#bootstrap"></use></svg>          </div>
         </div>
       </div>
     </main>
 
     <footer>
-      <p>Built by Teymur with clean code.</p>
-      <div class="footer-socials">
-        <a href="https://github.com/velikhanov" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/velikhanov/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-      </div>
-    </footer>
+  <p>Built by Teymur with clean code.</p>
+  <div class="footer-socials">
+    <a href="https://github.com/velikhanov" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon i-github" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#github"></use></svg></a>
+    <a href="https://www.linkedin.com/in/velikhanov/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon i-linkedin" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#linkedin"></use></svg></a>
+  </div>
+</footer>
 
   </body>
 </html>

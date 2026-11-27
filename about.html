@@ -5,22 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="About Velikhanov Teymur - AI &amp; Backend Developer and PhD researcher specializing in Python, Golang, NLP, and Deep Learning, with a background in Information Systems Engineering.">
 <meta name="theme-color" content="#0a0a0a">
-<link rel="canonical" href="https://cs.velikhanov.com/about">
+<link rel="canonical" href="https://velikhanov.com/about">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://cs.velikhanov.com/about">
+<meta property="og:url" content="https://velikhanov.com/about">
 <meta property="og:title" content="About | Velikhanov Teymur">
 <meta property="og:description" content="AI &amp; Backend Developer and PhD researcher specializing in Python, Golang, NLP, and Deep Learning.">
-<meta property="og:image" content="https://cs.velikhanov.com/img/about/me.jpg">
+<meta property="og:image" content="https://velikhanov.com/assets/img/me.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="About | Velikhanov Teymur">
 <meta name="twitter:description" content="AI &amp; Backend Developer and PhD researcher specializing in Python, Golang, NLP, and Deep Learning.">
-<meta name="twitter:image" content="https://cs.velikhanov.com/img/about/me.jpg">
-<link rel="shortcut icon" href="img/t.png" type="image/x-icon">
-<link rel="stylesheet" href="css/all.min.css?v=1720283222">
-<link rel="stylesheet" href="css/devicons.min.css?v=1775307131">
-<link rel="stylesheet" href="css/global.css?v=1788852452">
-<script src="js/scripts.js?v=1788646441"></script>
-<script src="js/lightning.js?v=1775322804" defer></script>        <meta name="format-detection" content="telephone=no">
+<meta name="twitter:image" content="https://velikhanov.com/assets/img/me.jpg">
+<link rel="shortcut icon" href="assets/img/favicon.png" type="image/png">
+<script>
+  // Apply the saved theme before first paint to avoid a light/dark flash.
+  try { document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark'); }
+  catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
+</script>
+<link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/global.css?v=1795795391">
+<script src="assets/js/scripts.js?v=1795794432" defer></script>
+<script src="assets/js/lightning.js?v=1795786904" defer></script>
+        <meta name="format-detection" content="telephone=no">
         <title>About | Velikhanov Teymur</title>
     </head>
     <body>
@@ -28,114 +33,182 @@
 	<nav class="nav-container container">
 		<div class="logo">
 			<a href="/">
-				<img class="logo-img" src="/img/t-index.png" alt="Logo">
+				<img class="logo-img" src="/assets/img/logo.png" alt="Logo" width="36" height="36">
 			</a>
 		</div>
-		
-		<button class="mobile-menu-btn" aria-label="Toggle menu">
+
+		<button class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
 			<span></span>
 			<span></span>
 		</button>
 
-		<div class="nav-links">
+		<div class="nav-links" id="nav-links">
 			<a href="/about">About</a>
 			<a href="/skills">Skills</a>
 			<a href="/works">Works</a>
 			<a href="/contact">Contact</a>
-			
+
 			<div class="theme-controls">
 				<button id="theme-toggle" class="control-btn" aria-label="Toggle Dark Mode">
-					<i class="fa-solid fa-moon"></i>
-				</button>
+					<svg class="icon i-moon theme-icon-dark" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#moon"></use></svg>					<svg class="icon i-sun theme-icon-light" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#sun"></use></svg>				</button>
 			</div>
 		</div>
 	</nav>
 </header>
 
-<canvas id="canvas"></canvas>
+<canvas id="canvas" aria-hidden="true"></canvas>
+
         <main class="container mt-4">
-            <h1 class="hero-title fade-in">About me</h1>
-            
-            <div class="about-grid">
-                <div class="about-image fade-in">
-                    <img src="img/about/me.jpg" alt="Velikhanov Teymur">
+            <h1 class="hero-title fade-in" style="--i: 0">About me</h1>
+
+            <section class="about-intro fade-in" style="--i: 1">
+                <div class="about-profile">
+                    <img class="about-avatar" src="assets/img/me.jpg" alt="Velikhanov Teymur" width="300" height="515">
+                    <a href="files/Teymur_Velikhanov_CV.pdf" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Open CV</a>
                 </div>
-                
-                <div class="about-content">
-                    <div class="about-text fade-in">
-                        <p class="lead" id="about-main-text">
-                            <!-- Filled by script -->
-                        </p>
+
+                <div>
+                    <p class="lead" id="about-main-text">
+                        I am a <span id="my-age" class="stat-num" data-since="1999-02-15">27</span>-year-old AI &amp; Backend Developer. My commercial experience is <span id="my-exp" class="stat-num text-accent" data-since="2021-05-01">5+</span> years. I specialize in building robust backend systems with Python and Golang, while focusing on AI implementation, NLP, and Deep Learning to create intelligent, high-performance applications. I am proficient in modern AI frameworks and database management with SQL and NoSQL solutions.
+                    </p>
+
+                    <div class="about-meta">
+                        <span class="contact-label">Languages</span>
+                        <ul class="tag-list">
+                            <li>Ukrainian</li>
+                            <li>English</li>
+                            <li>Russian</li>
+                            <li>Azerbaijani</li>
+                            <li>Turkish</li>
+                        </ul>
                     </div>
 
-                    <div class="info-sections fade-in">
-                        <section class="info-block">
-                            <h2 class="block-title"><i class="fa-solid fa-graduation-cap"></i> <span>Education</span></h2>
-                            <div class="education-item">
-                                <h3>PhD - Information Systems Engineering</h3>
-                                <p><a href="https://sakarya.edu.tr/en/" target="_blank" rel="noopener noreferrer">SAU</a> | 2025 - <span>present</span></p>
-                            </div>
-                            <div class="education-item">
-                                <h3>Master - Application Software</h3>
-                                <p><a href="https://unec.edu.az/en/" target="_blank" rel="noopener noreferrer">UNEC</a> | 2020 - 2022</p>
-                            </div>
-                            <div class="education-item">
-                                <h3>Bachelor - Computer Engineering</h3>
-                                <p><a href="https://aztu.edu.az/en" target="_blank" rel="noopener noreferrer">AzTU</a> | 2016 - 2020</p>
-                            </div>
-                        </section>
+                    <div class="about-links">
+                        <a href="mailto:teymur@velikhanov.com"><svg class="icon i-envelope" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#envelope"></use></svg> teymur@velikhanov.com</a>
+                        <a href="tel:+994514339847"><svg class="icon i-mobile-screen" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#mobile-screen"></use></svg> +(994) 51-433-98-47</a>
+                        <a href="https://github.com/velikhanov" target="_blank" rel="noopener noreferrer"><svg class="icon i-github" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#github"></use></svg> GitHub</a>
+                        <a href="https://www.linkedin.com/in/velikhanov/" target="_blank" rel="noopener noreferrer"><svg class="icon i-linkedin" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#linkedin"></use></svg> LinkedIn</a>
+                    </div>
+                </div>
+            </section>
 
-                        <section class="info-block">
-                            <h2 class="block-title"><i class="fa-solid fa-globe"></i> <span>Languages</span></h2>
+            <div class="about-timelines fade-in" style="--i: 2">
+                <section aria-labelledby="experience-title">
+                    <h2 class="section-label" id="experience-title">Experience</h2>
+                    <ol class="timeline">
+                        <li class="timeline-item">
+                            <span class="timeline-date">Jun 2022 - Present</span>
+                            <h3 class="timeline-role">Python Backend Developer</h3>
+                            <p class="timeline-org"><a href="https://www.migrationpro.io" target="_blank" rel="noopener noreferrer">MigrationPro</a> · Baku, Azerbaijan</p>
+                            <p class="timeline-desc">Automated store migration service to Shopify. Designed REST API endpoints, integrated e-commerce platform APIs for data import/export (mainly WooCommerce and Squarespace), optimized SQL to cut migration time, and integrated LLMs into customer support workflows and internal tooling.</p>
                             <ul class="tag-list">
-                                <li>Ukrainian</li>
-                                <li>English</li>
-                                <li>Russian</li>
-                                <li>Azerbaijani</li>
-                                <li>Turkish</li>
+                                <li>Python</li>
+                                <li>Django</li>
+                                <li>DRF</li>
+                                <li>Celery</li>
+                                <li>Pandas</li>
+                                <li>PostgreSQL</li>
+                                <li>MongoDB</li>
+                                <li>Redis</li>
                             </ul>
-                        </section>
+                            <p class="timeline-sub">E-commerce platforms</p>
+                            <ul class="tag-list">
+                                <li>WooCommerce</li>
+                                <li>Squarespace</li>
+                                <li>Shopify</li>
+                                <li>Magento</li>
+                                <li>PrestaShop</li>
+                                <li>BigCommerce</li>
+                                <li>Wix</li>
+                                <li>Etsy</li>
+                                <li>30+ more</li>
+                            </ul>
+                        </li>
+                        <li class="timeline-item">
+                            <span class="timeline-date">May 2021 - Jun 2022</span>
+                            <h3 class="timeline-role">PHP Backend Developer</h3>
+                            <p class="timeline-org"><a href="http://migration-pro.com/" target="_blank" rel="noopener noreferrer">MigrationPro</a> · Baku, Azerbaijan</p>
+                            <p class="timeline-desc">PrestaShop module creation partner. Developed and maintained MigrationPro's PrestaShop migration and SEO redirect modules, and provided technical support for them.</p>
+                            <ul class="tag-list">
+                                <li>PHP</li>
+                                <li>PrestaShop</li>
+                                <li>MySQL</li>
+                            </ul>
+                            <p class="timeline-sub">E-commerce platforms</p>
+                            <ul class="tag-list" data-limit="8">
+                                <li>WooCommerce</li>
+                                <li>Magento</li>
+                                <li>Shopify</li>
+                                <li>OpenCart</li>
+                                <li>BigCommerce</li>
+                                <li>VirtueMart</li>
+                                <li>osCommerce</li>
+                                <li>Zen Cart</li>
+                                <li>CS-Cart</li>
+                                <li>X-Cart</li>
+                                <li>Drupal Commerce</li>
+                                <li>HikaShop</li>
+                                <li>AbanteCart</li>
+                                <li>Jumpseller</li>
+                                <li>CubeCart</li>
+                                <li>Ubercart</li>
+                                <li>PinnacleCart</li>
+                                <li>Loaded Commerce</li>
+                                <li>MijoShop</li>
+                                <li>AceShop</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </section>
 
-                        <section class="info-block">
-                            <h2 class="block-title"><i class="fa-solid fa-address-book"></i> <span>Contacts</span></h2>
-                            <div class="contact-links">
-                                <a href="mailto:teymur@velikhanov.com" class="contact-link">
-                                    <i class="fa-regular fa-envelope"></i> <span>teymur@velikhanov.com</span>
-                                </a>
-                                <a href="tel:+994514339847" class="contact-link">
-                                    <i class="fa-solid fa-mobile-screen"></i> <span>+(994) 51-433-98-47</span>
-                                </a>
-                            </div>
-                        </section>
+                <div class="about-side">
+                <section aria-labelledby="education-title">
+                    <h2 class="section-label" id="education-title">Education</h2>
+                    <ol class="timeline">
+                        <li class="timeline-item">
+                            <span class="timeline-date">2025 - Present</span>
+                            <h3 class="timeline-role">PhD - Information Systems Engineering</h3>
+                            <p class="timeline-org"><a href="https://bsm.sakarya.edu.tr/en" target="_blank" rel="noopener noreferrer">Sakarya University</a></p>
+                        </li>
+                        <li class="timeline-item">
+                            <span class="timeline-date">2020 - 2022</span>
+                            <h3 class="timeline-role">Master - Application Software</h3>
+                            <p class="timeline-org"><a href="https://unec.edu.az/en/" target="_blank" rel="noopener noreferrer">Azerbaijan State University of Economics</a></p>
+                        </li>
+                        <li class="timeline-item">
+                            <span class="timeline-date">2016 - 2020</span>
+                            <h3 class="timeline-role">Bachelor - Computer Engineering</h3>
+                            <p class="timeline-org"><a href="https://aztu.edu.az/en" target="_blank" rel="noopener noreferrer">Azerbaijan Technical University</a></p>
+                        </li>
+                    </ol>
+                </section>
 
-                        <section class="info-block">
-                            <h2 class="block-title"><i class="fa-solid fa-share-nodes"></i> <span>Socials</span></h2>
-                            <div class="contact-links">
-                                <a href="https://github.com/velikhanov" class="contact-link" target="_blank" rel="noopener noreferrer">
-                                    <i class="fab fa-github"></i> <span>GitHub</span>
-                                </a>
-                                <a href="https://www.linkedin.com/in/velikhanov/" class="contact-link" target="_blank" rel="noopener noreferrer">
-                                    <i class="fab fa-linkedin"></i> <span>LinkedIn</span>
-                                </a>
-                            </div>
-                        </section>
-                    </div>
-
-                    <div class="about-actions fade-in">
-                        <a href="img/about/CV_Velikhanov_Teymur.pdf" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Open CV</a>
-                        <a href="img/about/CV_Velikhanov_Teymur.pdf" class="btn btn-outline hide-on-mobile" download>Download CV</a>
-                    </div>
+                <section aria-labelledby="projects-title">
+                    <h2 class="section-label" id="projects-title">Side projects</h2>
+                    <ol class="timeline">
+                        <li class="timeline-item">
+                            <span class="timeline-date">2026 - Present</span>
+                            <h3 class="timeline-role">TextToTest</h3>
+                            <p class="timeline-org"><a href="https://texttotest.com" target="_blank" rel="noopener noreferrer">texttotest.com</a> · Founder</p>
+                            <p class="timeline-desc">AI platform that turns study materials into interactive quizzes.</p>
+                        </li>
+                        <li class="timeline-item">
+                            <h3 class="timeline-role">CS Fundamentals</h3>
+                            <p class="timeline-org"><a href="https://cs.velikhanov.com" target="_blank" rel="noopener noreferrer">cs.velikhanov.com</a> · Free handbook</p>
+                            <p class="timeline-desc">Interactive computer science handbook with 18+ live experiments, in English and Turkish.</p>
+                        </li>
+                    </ol>
+                </section>
                 </div>
             </div>
         </main>
 
         <footer>
-          <p>Built by Teymur with clean code.</p>
-          <div class="footer-socials">
-            <a href="https://github.com/velikhanov" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/velikhanov/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-          </div>
-        </footer>
-
+  <p>Built by Teymur with clean code.</p>
+  <div class="footer-socials">
+    <a href="https://github.com/velikhanov" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon i-github" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#github"></use></svg></a>
+    <a href="https://www.linkedin.com/in/velikhanov/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon i-linkedin" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#linkedin"></use></svg></a>
+  </div>
+</footer>
     </body>
 </html>

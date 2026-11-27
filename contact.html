@@ -5,65 +5,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Get in touch with Velikhanov Teymur - AI &amp; Backend Developer, for backend engineering, AI implementation, or collaboration opportunities.">
 <meta name="theme-color" content="#0a0a0a">
-<link rel="canonical" href="https://cs.velikhanov.com/contact">
+<link rel="canonical" href="https://velikhanov.com/contact">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://cs.velikhanov.com/contact">
+<meta property="og:url" content="https://velikhanov.com/contact">
 <meta property="og:title" content="Contact | Velikhanov Teymur">
 <meta property="og:description" content="Get in touch for backend engineering, AI implementation, or collaboration opportunities.">
-<meta property="og:image" content="https://cs.velikhanov.com/img/about/me.jpg">
+<meta property="og:image" content="https://velikhanov.com/assets/img/me.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Contact | Velikhanov Teymur">
 <meta name="twitter:description" content="Get in touch for backend engineering, AI implementation, or collaboration opportunities.">
-<meta name="twitter:image" content="https://cs.velikhanov.com/img/about/me.jpg">
-<link rel="shortcut icon" href="img/t.png" type="image/x-icon">
-<link rel="stylesheet" href="css/all.min.css?v=1720283222">
-<link rel="stylesheet" href="css/devicons.min.css?v=1775307131">
-<link rel="stylesheet" href="css/global.css?v=1788852452">
-<script src="js/scripts.js?v=1788646441"></script>
-<script src="js/lightning.js?v=1775322804" defer></script>    <meta name="format-detection" content="telephone=no">
+<meta name="twitter:image" content="https://velikhanov.com/assets/img/me.jpg">
+<link rel="shortcut icon" href="assets/img/favicon.png" type="image/png">
+<script>
+  // Apply the saved theme before first paint to avoid a light/dark flash.
+  try { document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark'); }
+  catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
+</script>
+<link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/global.css?v=1795795391">
+<script src="assets/js/scripts.js?v=1795794432" defer></script>
+<script src="assets/js/lightning.js?v=1795786904" defer></script>
+    <meta name="format-detection" content="telephone=no">
     <title>Contact | Velikhanov Teymur</title>
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit" async defer></script>
-  </head>
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit" async defer></script>
+      </head>
   <body>
     <header class="main-header">
 	<nav class="nav-container container">
 		<div class="logo">
 			<a href="/">
-				<img class="logo-img" src="/img/t-index.png" alt="Logo">
+				<img class="logo-img" src="/assets/img/logo.png" alt="Logo" width="36" height="36">
 			</a>
 		</div>
-		
-		<button class="mobile-menu-btn" aria-label="Toggle menu">
+
+		<button class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
 			<span></span>
 			<span></span>
 		</button>
 
-		<div class="nav-links">
+		<div class="nav-links" id="nav-links">
 			<a href="/about">About</a>
 			<a href="/skills">Skills</a>
 			<a href="/works">Works</a>
 			<a href="/contact">Contact</a>
-			
+
 			<div class="theme-controls">
 				<button id="theme-toggle" class="control-btn" aria-label="Toggle Dark Mode">
-					<i class="fa-solid fa-moon"></i>
-				</button>
+					<svg class="icon i-moon theme-icon-dark" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#moon"></use></svg>					<svg class="icon i-sun theme-icon-light" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#sun"></use></svg>				</button>
 			</div>
 		</div>
 	</nav>
 </header>
 
-<canvas id="canvas"></canvas>
+<canvas id="canvas" aria-hidden="true"></canvas>
+
     <main class="container contact-page mt-4">
-      <h1 class="hero-title fade-in">
+      <h1 class="hero-title fade-in" style="--i: 0">
         <span>LET'S</span> <span class="text-accent">TALK</span>
       </h1>
       
-      <p class="lead text-secondary mt-1 fade-in">
+      <p class="lead text-secondary mt-1 fade-in" style="--i: 1">
         Feel free to reach out for collaborations or just a friendly hello.
       </p>
 
-      <div class="contact-grid fade-in">
+      <div class="contact-grid fade-in" style="--i: 2">
         <div class="contact-info">
           <div class="contact-method">
             <span class="contact-label">Contact details:</span>
@@ -74,34 +79,38 @@
           <div class="contact-method">
             <span class="contact-label">Find me on:</span>
             <div class="social-links-grid">
-              <a href="https://github.com/velikhanov" target="_blank" rel="noopener noreferrer" class="contact-value"><i class="fab fa-github"></i> GitHub</a>
-              <a href="https://www.linkedin.com/in/velikhanov/" target="_blank" rel="noopener noreferrer" class="contact-value"><i class="fab fa-linkedin"></i> LinkedIn</a>
+              <a href="https://github.com/velikhanov" target="_blank" rel="noopener noreferrer" class="contact-value"><svg class="icon i-github" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#github"></use></svg> GitHub</a>
+              <a href="https://www.linkedin.com/in/velikhanov/" target="_blank" rel="noopener noreferrer" class="contact-value"><svg class="icon i-linkedin" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#linkedin"></use></svg> LinkedIn</a>
             </div>
           </div>
         </div>
 
         <form id="contact_form" class="contact-form">
           <div class="form-group">
-            <input type="text" name="name" class="form-control" placeholder="Name" autocomplete="name" required>
+            <label for="contact-name" class="visually-hidden">Name</label>
+            <input type="text" id="contact-name" name="name" class="form-control" maxlength="100" placeholder="Name" autocomplete="name" required>
           </div>
           <div class="form-group">
-            <input type="email" name="email" class="form-control" placeholder="Email" autocomplete="email" required>
+            <label for="contact-email" class="visually-hidden">Email</label>
+            <input type="email" id="contact-email" name="email" class="form-control" maxlength="80" placeholder="Email" autocomplete="email" required>
           </div>
           <div class="form-group">
-            <input type="text" name="subject" class="form-control" placeholder="Subject (optional)" autocomplete="off">
+            <label for="contact-subject" class="visually-hidden">Subject (optional)</label>
+            <input type="text" id="contact-subject" name="subject" class="form-control" maxlength="100" placeholder="Subject (optional)" autocomplete="off">
           </div>
           <div class="form-group">
-            <input type="text" name="message" class="form-control" placeholder="Message" autocomplete="off" required>
+            <label for="contact-message" class="visually-hidden">Message</label>
+            <textarea id="contact-message" name="message" class="form-control" placeholder="Message" rows="3" required></textarea>
           </div>
           
-          <div class="form-group visually-hidden">
+          <div class="form-group visually-hidden" aria-hidden="true">
             <input type="text" name="website" id="website_hp" tabindex="-1" autocomplete="off">
           </div>
 
           <input type="hidden" id="started_at">
 
-          <div id="turnstile-widget" data-sitekey="0x4AAAAAAEr6-rXOIs_2VXPY"></div>
-          
+                    <div id="turnstile-widget" data-sitekey="0x4AAAAAAEr6-rXOIs_2VXPY"></div>
+                    
           <button type="submit" class="btn btn-primary submit-btn">
             <span class="btn-send-text">Send Message</span>
           </button>
@@ -109,16 +118,16 @@
       </div>
     </main>
 
-    <div class="toast"></div>
+    <div class="toast" role="status" aria-live="polite"></div>
 
     <footer>
-      <p>Built by Teymur with clean code.</p>
-      <div class="footer-socials">
-        <a href="https://github.com/velikhanov" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/velikhanov/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-      </div>
-    </footer>
+  <p>Built by Teymur with clean code.</p>
+  <div class="footer-socials">
+    <a href="https://github.com/velikhanov" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon i-github" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#github"></use></svg></a>
+    <a href="https://www.linkedin.com/in/velikhanov/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon i-linkedin" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=1795795391#linkedin"></use></svg></a>
+  </div>
+</footer>
 
-    <script src="js/form.js?v=1788811946" defer></script>
+    <script src="assets/js/form.js?v=1795794730" defer></script>
   </body>
 </html>

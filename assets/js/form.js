@@ -10,7 +10,8 @@
 
     // --- Turnstile: render explicitly so it matches the site's theme, ---
     // --- and re-render (theme can't be changed on an existing widget) ---
-    // --- whenever the user toggles dark/light mode.                   ---
+    // --- when the user toggles dark/light mode, unless the challenge  ---
+    // --- is already solved (re-rendering would throw the token away). ---
     const turnstileEl = document.getElementById("turnstile-widget");
     let turnstileWidgetId = null;
 
@@ -29,7 +30,10 @@
     window.onTurnstileLoad = renderTurnstile;
 
     if (turnstileEl) {
-        new MutationObserver(() => renderTurnstile())
+        new MutationObserver(() => {
+            const solved = typeof turnstile !== 'undefined' && turnstileWidgetId !== null && turnstile.getResponse(turnstileWidgetId);
+            if (!solved) renderTurnstile();
+        })
             .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     }
 
@@ -40,7 +44,6 @@
         captcha: "Please complete the verification challenge!",
         sending: "Sending..."
     };
-    const getMessage = (key) => MESSAGES[key];
 
     const validateInput = (input) => {
         const name = input.getAttribute('name');
@@ -62,7 +65,7 @@
         return isValid;
     };
 
-    const FORM_FIELDS_SELECTOR = 'input[name="name"], input[name="email"], input[name="subject"], input[name="message"]';
+    const FORM_FIELDS_SELECTOR = 'input[name="name"], input[name="email"], input[name="subject"], textarea[name="message"]';
 
     form.querySelectorAll(FORM_FIELDS_SELECTOR).forEach(input => {
         input.addEventListener('input', () => validateInput(input));
@@ -83,7 +86,7 @@
 
         const honeypot = form.querySelector("#website_hp").value;
         if (honeypot) {
-            showToast(getMessage('success'), 'success');
+            showToast(MESSAGES.success, 'success');
             form.reset();
             return;
         }
@@ -96,27 +99,27 @@
         });
 
         if (!isFormValid) {
-            showToast(getMessage('invalid'), 'error');
+            showToast(MESSAGES.invalid, 'error');
             return;
         }
 
         const token = (typeof turnstile !== 'undefined' && turnstileWidgetId !== null) ? turnstile.getResponse(turnstileWidgetId) : '';
-        if (!token) {
-            showToast(getMessage('captcha'), 'error');
+        if (turnstileEl && !token) { // no widget on local, see contact.php
+            showToast(MESSAGES.captcha, 'error');
             return;
         }
 
-        submitBtn.classList.add("loading");
         submitBtn.disabled = true;
         const btnTextSpan = submitBtn.querySelector(".btn-send-text");
         const originalBtnText = btnTextSpan.innerText;
-        btnTextSpan.innerText = getMessage('sending');
+        btnTextSpan.innerText = MESSAGES.sending;
 
+        const fieldValue = (name) => form.elements[name].value.trim();
         const formData = {
-            name: (form.querySelector("input[name=name]")?.value || "").trim(),
-            email: (form.querySelector("input[name=email]")?.value || "").trim(),
-            subject: (form.querySelector("input[name=subject]")?.value || "").trim(),
-            message: (form.querySelector("[name=message]")?.value || "").trim(),
+            name: fieldValue("name"),
+            email: fieldValue("email"),
+            subject: fieldValue("subject"),
+            message: fieldValue("message"),
             website: honeypot,
             startedAt: startedAtInput ? startedAtInput.value : 0,
             token: token
@@ -129,20 +132,17 @@
         })
             .then((res) => {
                 if (!res.ok) throw new Error('send failed');
-                showToast(getMessage('success'), 'success');
+                showToast(MESSAGES.success, 'success');
                 form.reset();
-                form.querySelectorAll('input').forEach(i => i.disabled = true);
+                form.querySelectorAll('input, textarea').forEach(i => i.disabled = true);
                 submitBtn.disabled = true;
                 btnTextSpan.innerText = originalBtnText;
             })
             .catch(() => {
-                showToast(getMessage('error'), 'error');
+                showToast(MESSAGES.error, 'error');
                 submitBtn.disabled = false;
                 btnTextSpan.innerText = originalBtnText;
                 if (typeof turnstile !== 'undefined' && turnstileWidgetId !== null) turnstile.reset(turnstileWidgetId);
-            })
-            .finally(() => {
-                submitBtn.classList.remove("loading");
             });
     });
 })();
