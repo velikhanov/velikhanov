@@ -62,7 +62,7 @@
     function spawnStrike() {
         const slot = getSlot();
         if (!slot) return;
-        slot.ctx.fillStyle = document.documentElement.dataset.theme === 'light' ? 'rgb(0, 113, 227)' : 'rgb(255, 255, 255)';
+        slot.ctx.fillStyle = document.documentElement.dataset.theme === 'light' ? 'rgb(0, 102, 214)' : 'rgb(255, 255, 255)';
         const strike = { slot, age: 0, bolts: [] };
         addBolt(strike,
             Math.floor(Math.random() * (width + 20) - 10),
