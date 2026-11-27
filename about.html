@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <script src="/assets/js/theme-init.js?v=1795796303"></script>
 <link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/global.css?v=1795797318">
+<link rel="stylesheet" href="/assets/css/global.css?v=1795798906">
 <script src="/assets/js/site.js?v=1795796303" defer></script>
 <script src="/assets/js/glow.js?v=1795796138" defer></script>
 <script src="/assets/js/lightning.js?v=1795797679" defer></script>
@@ -47,13 +47,12 @@
 
 		<div class="nav-links" id="nav-links">
 						<a href="/about" class="active" aria-current="page">About</a>
-						<a href="/skills">Skills</a>
 						<a href="/works">Works</a>
 						<a href="/contact">Contact</a>
 			
 			<div class="theme-controls">
 				<button type="button" id="theme-toggle" class="control-btn" aria-label="Toggle Dark Mode">
-					<svg class="icon i-moon theme-icon-dark" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795795391#moon"></use></svg>					<svg class="icon i-sun theme-icon-light" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795795391#sun"></use></svg>				</button>
+					<svg class="icon i-moon theme-icon-dark" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795798761#moon"></use></svg>					<svg class="icon i-sun theme-icon-light" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795798761#sun"></use></svg>				</button>
 			</div>
 		</div>
 	</nav>
@@ -88,15 +87,64 @@
                     </div>
 
                     <div class="about-links">
-                        <a href="mailto:teymur@velikhanov.com"><svg class="icon i-envelope" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795795391#envelope"></use></svg> teymur@velikhanov.com</a>
-                        <a href="tel:+994514339847"><svg class="icon i-mobile-screen" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795795391#mobile-screen"></use></svg> +(994) 51-433-98-47</a>
-                        <a href="https://github.com/velikhanov" target="_blank" rel="noopener noreferrer"><svg class="icon i-github" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795795391#github"></use></svg> GitHub</a>
-                        <a href="https://www.linkedin.com/in/velikhanov/" target="_blank" rel="noopener noreferrer"><svg class="icon i-linkedin" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795795391#linkedin"></use></svg> LinkedIn</a>
+                        <a href="mailto:teymur@velikhanov.com"><svg class="icon i-envelope" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795798761#envelope"></use></svg> teymur@velikhanov.com</a>
+                        <a href="tel:+994514339847"><svg class="icon i-mobile-screen" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795798761#mobile-screen"></use></svg> +(994) 51-433-98-47</a>
+                        <a href="https://github.com/velikhanov" target="_blank" rel="noopener noreferrer"><svg class="icon i-github" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795798761#github"></use></svg> GitHub</a>
+                        <a href="https://www.linkedin.com/in/velikhanov/" target="_blank" rel="noopener noreferrer"><svg class="icon i-linkedin" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795798761#linkedin"></use></svg> LinkedIn</a>
                     </div>
                 </div>
             </section>
 
-            <div class="about-timelines fade-in delay-2">
+            <section class="about-stack fade-in delay-2" aria-labelledby="stack-title">
+                <h2 class="section-label" id="stack-title">Stack</h2>
+                <dl class="stack-list">
+                    <dt class="contact-label">Backend</dt>
+                    <dd>
+                        <ul class="tag-list">
+                            <li>Python</li>
+                            <li>Go</li>
+                            <li>Django</li>
+                            <li>Django REST Framework</li>
+                            <li>FastAPI</li>
+                            <li>Celery</li>
+                            <li>Pandas</li>
+                            <li>PostgreSQL</li>
+                            <li>MongoDB</li>
+                            <li>Redis</li>
+                            <li>Docker</li>
+                        </ul>
+                    </dd>
+                    <dt class="contact-label">AI &amp; ML</dt>
+                    <dd>
+                        <ul class="tag-list">
+                            <li>LLMs</li>
+                            <li>NLP</li>
+                            <li>Deep Learning</li>
+                            <li>PyTorch</li>
+                            <li>TensorFlow</li>
+                        </ul>
+                    </dd>
+                    <dt class="contact-label">Other</dt>
+                    <dd>
+                        <ul class="tag-list">
+                            <li>PHP</li>
+                            <li>Laravel</li>
+                            <li>PrestaShop</li>
+                            <li>MySQL</li>
+                            <li>Flask</li>
+                            <li>JavaScript</li>
+                            <li>HTML &amp; CSS</li>
+                            <li>Bootstrap</li>
+                            <li>Flutter</li>
+                            <li>Dart</li>
+                            <li>AWS</li>
+                            <li>Linux</li>
+                        </ul>
+                    </dd>
+                </dl>
+            </section>
+
+            <div class="about-timelines fade-in delay-3">
                 <section aria-labelledby="experience-title">
                     <h2 class="section-label" id="experience-title">Experience</h2>
                     <ol class="timeline">
@@ -232,8 +280,8 @@
         <footer>
   <p>Built by Teymur with clean code.</p>
   <div class="footer-socials">
-    <a href="https://github.com/velikhanov" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon i-github" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795795391#github"></use></svg></a>
-    <a href="https://www.linkedin.com/in/velikhanov/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon i-linkedin" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795795391#linkedin"></use></svg></a>
+    <a href="https://github.com/velikhanov" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon i-github" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795798761#github"></use></svg></a>
+    <a href="https://www.linkedin.com/in/velikhanov/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon i-linkedin" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg?v=1795798761#linkedin"></use></svg></a>
   </div>
 </footer>
     </body>

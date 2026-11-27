@@ -75,7 +75,7 @@ ol, ul { list-style: none; }
 /* Balanced padding-top for secondary pages */
 main { padding-top: 100px; flex: 1; display: flex; flex-direction: column; width: 100%; }
 
-/* Staggered entrance: add .delay-1 ... .delay-5 to later .fade-in elements */
+/* Staggered entrance: add .delay-1 ... .delay-3 to later .fade-in elements */
 .fade-in {
   opacity: 0;
   animation: fadeInLocal 0.8s ease-out 0.1s forwards;
@@ -83,8 +83,6 @@ main { padding-top: 100px; flex: 1; display: flex; flex-direction: column; width
 .delay-1 { animation-delay: 0.2s; }
 .delay-2 { animation-delay: 0.3s; }
 .delay-3 { animation-delay: 0.4s; }
-.delay-4 { animation-delay: 0.5s; }
-.delay-5 { animation-delay: 0.6s; }
 
 @keyframes fadeInLocal {
   from { opacity: 0; transform: translateY(5px); }
@@ -343,6 +341,13 @@ main { padding-top: 100px; flex: 1; display: flex; flex-direction: column; width
 /* Counted-up numbers: JS fixes their width so the text doesn't reflow */
 .stat-num { display: inline-block; font-variant-numeric: tabular-nums; text-align: center; }
 .about-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-bottom: 1.25rem; }
+.section-label { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--secondary-text); margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; }
+.about-stack { margin-bottom: 3.5rem; }
+.stack-list { display: grid; grid-template-columns: max-content 1fr; gap: 1rem 1.5rem; }
+.stack-list dt { padding-top: 0.35rem; }
+.stack-list dd { margin: 0; }
+.stack-list .tag-list { gap: 0.5rem; }
+.stack-list .tag-list li { padding: 0.3rem 0.8rem; font-size: 0.75rem; }
 .about-links { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; font-size: 0.9rem; font-weight: 600; }
 .about-links a { display: inline-flex; align-items: center; gap: 0.5rem; }
 .about-links a:hover { color: var(--accent-color); }
@@ -395,31 +400,11 @@ main { padding-top: 100px; flex: 1; display: flex; flex-direction: column; width
 @media (max-width: 600px) {
   .about-intro { grid-template-columns: 1fr; gap: 1.5rem; }
   .about-profile { justify-self: center; }
+  .stack-list { grid-template-columns: 1fr; gap: 0.5rem; }
+  .stack-list dd { margin-bottom: 0.75rem; }
   .about-intro .lead { font-size: 1.1rem; }
   .timeline-item { padding-left: 1.25rem; padding-bottom: 2rem; }
   .timeline-role { font-size: 1.1rem; }
-}
-
-/* --- Skills Page --- */
-.skills-section { margin-bottom: 3rem; }
-.section-label { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--secondary-text); margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; }
-.skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1.5rem; }
-.skill-item {
-  background: var(--card-bg);
-  padding: 1.5rem; border-radius: 15px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem;
-  transition: var(--transition); border: 1px solid var(--border-color);
-}
-.skill-item:hover { transform: translateY(-5px); border-color: var(--accent-color); background: rgba(var(--accent-rgb), 0.05); }
-.skill-item .icon { font-size: 2.5rem; transition: var(--transition); }
-.skill-item span { font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; text-align: center; overflow-wrap: anywhere; }
-
-@media (max-width: 600px) {
-  /* 3 columns from ~360px, 2 below, so labels like POSTGRESQL still fit */
-  .skills-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 0.75rem; }
-  .skill-item { padding: 1rem 0.5rem; }
-  .skill-item .icon { font-size: 1.8rem; }
-  .skill-item span { font-size: 0.6rem; }
 }
 
 /* --- Works Page --- */
@@ -582,26 +567,10 @@ textarea.form-control { resize: none; overflow: hidden; }
 .i-docker { color: #2496ed; }
 .i-telegram { color: #24a1de; }
 .i-django { color: #44b78b; }
-.i-go { color: #00add8; }
-.i-dart { color: #0175c2; }
-.i-fastapi { color: #05998b; }
-.i-flask { color: var(--text-color); }
-.i-flutter { color: #02569b; }
 .i-postgresql { color: #336791; }
-.i-mysql { color: #4479a1; }
-.i-mongodb { color: #47a248; }
-.i-redis { color: #d82c20; }
-.i-git { color: #f05032; }
-.i-aws { color: #ff9900; }
-.i-ubuntu { color: #e95420; }
-.i-pytorch { color: #ee4c2c; }
-.i-tensorflow { color: #ff6f00; }
 
 /* AI icons */
 .i-brain { color: #ff6ad5; }
-.i-microchip { color: #00d2ff; }
-.i-network-wired { color: #35e6ba; }
-.i-robot { color: #bd93f9; }
 .i-language { color: #4285f4; }
 
 /* Global Footer */
