@@ -481,15 +481,11 @@ textarea.form-control { resize: none; overflow: hidden; }
   width: 100%;
   min-height: 65px; /* reserve space so the async widget doesn't shift layout on load */
 }
-/* Shown in the reserved space until Turnstile inserts its iframe */
-#turnstile-widget:empty::before {
-  content: 'Loading verification…';
-  display: flex; align-items: center; justify-content: center; min-height: 65px;
-  border: 1px dashed var(--border-color); color: var(--secondary-text); font-size: 0.8rem;
-}
+/* Shown in the reserved space when the Turnstile script fails to load (see contact.js) */
 #turnstile-widget[data-failed]:empty::before {
   content: 'Verification couldn\2019t load. You can email teymur@velikhanov.com instead.';
-  padding: 0 1rem; text-align: center;
+  display: flex; align-items: center; justify-content: center; min-height: 65px; padding: 0 1rem; text-align: center;
+  border: 1px dashed var(--border-color); color: var(--secondary-text); font-size: 0.8rem;
 }
 
 .visually-hidden {
