@@ -329,7 +329,7 @@ main { padding-top: 4rem; flex: 1; display: flex; flex-direction: column; width:
 /* --- About Page --- */
 .about-intro { display: grid; grid-template-columns: 120px 1fr; gap: 2.5rem; align-items: start; padding: 2rem 0 3.5rem; }
 .about-profile { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
-.about-profile .btn { width: 100%; padding: 0.8rem 1rem; text-align: center; }
+.about-profile .btn { width: 100%; padding: 0.8rem 1rem; text-align: center; border-color: var(--accent-color); }
 .about-avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; object-position: top; filter: grayscale(1); transition: var(--transition); }
 .about-avatar:hover { filter: grayscale(0); }
 .about-intro .lead {
