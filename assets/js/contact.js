@@ -43,6 +43,11 @@
         // Called by the Turnstile script (?onload=onTurnstileLoad), which is
         // loaded with defer after this file, so this is always defined first.
         window.onTurnstileLoad = renderTurnstile;
+        // Script blocked or unreachable: the placeholder says so (see global.css).
+        // This file runs before the deferred Turnstile script, so the listener is in time.
+        document.getElementById('turnstile-script').addEventListener('error', () => {
+            turnstileEl.dataset.failed = '';
+        });
         new MutationObserver(() => {
             if (turnstileReady() && !window.turnstile.getResponse(widgetId)) renderTurnstile();
         }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
